@@ -139,10 +139,11 @@ type Membre = Partial<Object3DInput>;
 /**
  * Personnage articulé (style figurine) ; origine aux pieds, regarde vers +z.
  * Pivots animables : `${id}-bras-g`, `${id}-bras-d` (épaules), `${id}-jambe-g`,
- * `${id}-jambe-d` (hanches, debout seulement), `${id}-tete`.
+ * `${id}-jambe-d` (hanches, debout seulement), `${id}-tete`. `surTete` : objets ajoutés à la tête
+ * (bandage, cache-œil…), repère de la tête (visage centré en y = 0,24, yeux en z ≈ 0,21).
  */
-export function personnage3D(id: string, o: Partial<Object3DInput> & { assis?: boolean; look?: Look; bras?: { g?: Membre; d?: Membre }; jambes?: { g?: Membre; d?: Membre }; tete?: Membre } = {}): Object3DInput {
-  const { assis, bras, jambes: jambesO, tete, look = {}, ...rest } = o;
+export function personnage3D(id: string, o: Partial<Object3DInput> & { assis?: boolean; look?: Look; bras?: { g?: Membre; d?: Membre }; jambes?: { g?: Membre; d?: Membre }; tete?: Membre; surTete?: Object3DInput[] } = {}): Object3DInput {
+  const { assis, bras, jambes: jambesO, tete, surTete, look = {}, ...rest } = o;
   const peau = look.peau ?? PT.skin, haut = look.haut ?? PT.shirt, bas = look.bas ?? PT.pants;
   const coiffe = look.coiffe ?? 'chapeau', cc = look.coiffeCouleur ?? PT.hat;
   const barbe = look.barbe === undefined ? '#7a5236' : look.barbe;
@@ -214,6 +215,7 @@ export function personnage3D(id: string, o: Partial<Object3DInput> & { assis?: b
             { id: `${id}-oeil-${k}`, geometry: { type: 'sphere', radius: 0.035, detail: 0 }, color: PT.ink, x: ex, y: 0.3, z: 0.26, outline: false, depthBias: -0.32 },
           ]),
           ...coiffeObjs,
+          ...(surTete ?? []),
         ],
       },
     ],

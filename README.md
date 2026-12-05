@@ -537,9 +537,9 @@ Tous en **1080×1920, 60 fps**, safe-areas TikTok (220 px / 320 px), ≥ 2 compo
 
 ## 9. Tests & qualité
 
-- `npm test` — 36 tests `node:test`, sans dépendance :
+- `npm test` — 39 tests `node:test`, sans dépendance :
   - parser : chemins JSON, suggestions, JSON invalide (ligne/colonne), tracés SVG invalides, palette/alpha ;
-  - 3D (`scene3d`) : maillages fermés bien orientés (volumes), graines déterministes, défauts et erreurs du parser, projection centrée, encrage, cel-shading, faces hors champ, biais de profondeur hérité, ombre qui suit un objet couché ;
+  - 3D (`scene3d`) : maillages fermés bien orientés (volumes), graines déterministes, défauts et erreurs du parser, projection centrée, encrage, cel-shading, faces hors champ, biais de profondeur hérité, ombre qui suit un objet couché, découpe au plan proche, brouillard indépendant du biais, `projette()` de la chaîne identique au moteur ;
   - moteur : bornes et overshoot des easings, pistes éparses, timeline quantifiée, parsing SVG (arcs, relatifs), morphing ;
   - exporter : retiming (pré-roll, gigue, frame perdue) et injection de durée sur un WebM synthétique ;
   - **cahier des charges des 9 exemples** : durées (A ≤ 45 s, B ≥ 60 s), composants, types de calques, familles d'easing, format, assets, zéro avertissement.

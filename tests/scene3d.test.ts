@@ -157,3 +157,17 @@ test('brouillard : le biais de profondeur change l’ordre de tri, pas la teinte
   assert.ok(dessus.fill.r < 120, `l'eau à 8 m ne doit pas être noyée dans le brouillard (r = ${Math.round(dessus.fill.r)})`);
   assert.ok(dessus.depth > 60, 'le biais reste appliqué au tri');
 });
+
+test('projette (toon.ts) : même position à l’écran que le moteur', async () => {
+  const { projette } = await import('../chaines/lenigme-vraie/toon.ts');
+  const p = { x: 1, y: 0.8, z: 1 };
+  const plan = { targetX: 0.5, targetY: 0.2, targetZ: 0, orbit: 30, tilt: 20, distance: 9 };
+  const l = parse3D({ camera: { orbit: 30, tilt: 20, distance: 9 }, objects: [{ id: 'repere', geometry: { type: 'box', width: 0.05, height: 0.05, depth: 0.05 }, ...p }] });
+  const f = renderScene3D(l, compileObjects(l.objects), { orbit: 30, tilt: 20, distance: 9, target: { x: 0.5, y: 0.2, z: 0 } }, 0);
+  const xs = f.polys.flatMap((q) => q.pts.filter((_, i) => i % 2 === 0));
+  const ys = f.polys.flatMap((q) => q.pts.filter((_, i) => i % 2 === 1));
+  const e = projette(plan, p);
+  assert.ok(Math.abs(540 + (Math.min(...xs) + Math.max(...xs)) / 2 - e.x) <= 3, `x : ${e.x}`);
+  assert.ok(Math.abs(960 + (Math.min(...ys) + Math.max(...ys)) / 2 - e.y) <= 3, `y : ${e.y}`);
+  assert.deepEqual(projette(plan, { x: 0.5, y: 0.2, z: 0 }), { x: 540, y: 960 }, 'la cible tombe au centre');
+});
