@@ -423,13 +423,36 @@ export function renderScene3D(layer: Scene3DLayer, objects: RObject3D[], cam: Ca
 
     mesh.faces.forEach((f, k) => {
       if (!front[k]) return;
+      // Sommets en repère caméra ; une face qui traverse le plan proche est découpée
+      // (Sutherland–Hodgman) au lieu d'être jetée : pas de trou dans le sol près de la caméra.
+      // from[j] = côté d'origine de l'arête (sommet j → j+1) du polygone obtenu, -1 = coupe.
+      const n = f.length;
+      let nIn = 0;
+      for (const i of f) if (c[i * 3 + 2]! >= NEAR) nIn++;
+      if (nIn === 0) return;
+      const vx: number[] = [], vy: number[] = [], vz: number[] = [], from: number[] = [];
+      for (let j = 0; j < n; j++) {
+        const a = f[j]!, b = f[(j + 1) % n]!;
+        const az = c[a * 3 + 2]!, bz = c[b * 3 + 2]!;
+        const coupe = () => {
+          const u = (NEAR - az) / (bz - az);
+          vx.push(c[a * 3]! + (c[b * 3]! - c[a * 3]!) * u);
+          vy.push(c[a * 3 + 1]! + (c[b * 3 + 1]! - c[a * 3 + 1]!) * u);
+          vz.push(NEAR);
+        };
+        if (az >= NEAR) {
+          vx.push(c[a * 3]!); vy.push(c[a * 3 + 1]!); vz.push(az); from.push(j);
+          if (bz < NEAR) { coupe(); from.push(-1); }
+        } else if (bz >= NEAR) {
+          coupe(); from.push(j);
+        }
+      }
+      if (vz.length < 3) return;
       let depth = 0;
       const pts: number[] = [];
-      for (const i of f) {
-        const z = c[i * 3 + 2]!;
-        if (z < NEAR) return; // derrière la caméra : face ignorée (pas de découpe)
-        depth += z;
-        pts.push((c[i * 3]! * focal) / z, (-c[i * 3 + 1]! * focal) / z);
+      for (let j = 0; j < vz.length; j++) {
+        depth += vz[j]!;
+        pts.push((vx[j]! * focal) / vz[j]!, (-vy[j]! * focal) / vz[j]!);
       }
       // Face entièrement hors champ (d'un même côté du cadre) : rien à dessiner.
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -441,7 +464,7 @@ export function renderScene3D(layer: Scene3DLayer, objects: RObject3D[], cam: Ca
         if (py > y1) y1 = py;
       }
       if (x1 < -halfW || x0 > halfW || y1 < -halfH || y0 > halfH) return;
-      depth = depth / f.length + bias;
+      depth = depth / vz.length + bias;
 
       let col: RGBA;
       if (m.emissive) col = m.color;
@@ -461,16 +484,14 @@ export function renderScene3D(layer: Scene3DLayer, objects: RObject3D[], cam: Ca
       // Encrage : bord libre, silhouette (voisine de dos) ou arête vive.
       const ink: number[] = [];
       if (inked) {
-        mesh.faceEdges[k]!.forEach((e, side) => {
+        const encre = mesh.faceEdges[k]!.map((e) => {
           const ed = mesh.edges[e]!;
           const other = ed.f1 === k ? ed.f2 : ed.f1;
-          let draw = other < 0 || !front[other];
-          if (!draw) {
-            const a = normals[k]!, b = normals[other]!;
-            draw = a.x * b.x + a.y * b.y + a.z * b.z < cosCrease;
-          }
-          if (draw) ink.push(side, (side + 1) % f.length);
+          if (other < 0 || !front[other]) return true;
+          const a = normals[k]!, b = normals[other]!;
+          return a.x * b.x + a.y * b.y + a.z * b.z < cosCrease;
         });
+        for (let j = 0; j < from.length; j++) if (from[j]! >= 0 && encre[from[j]!]) ink.push(j, (j + 1) % from.length);
       }
       (m.ground ? out.ground : out.polys).push({ pts, fill: col, ink, depth });
     });

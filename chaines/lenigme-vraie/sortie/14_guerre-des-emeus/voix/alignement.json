@@ -1,0 +1,662 @@
+{
+  "voice_id": "5l4ttmr4SKNgi0HnOelT",
+  "model": "eleven_multilingual_v2",
+  "segments": [
+    {
+      "id": "accroche",
+      "duree": 7.012,
+      "mots": [
+        {
+          "mot": "Australie,",
+          "t": 0.0
+        },
+        {
+          "mot": "1932.",
+          "t": 0.801
+        },
+        {
+          "mot": "L’armée",
+          "t": 2.055
+        },
+        {
+          "mot": "part",
+          "t": 2.415
+        },
+        {
+          "mot": "en",
+          "t": 2.601
+        },
+        {
+          "mot": "guerre",
+          "t": 2.705
+        },
+        {
+          "mot": "avec",
+          "t": 2.949
+        },
+        {
+          "mot": "des",
+          "t": 3.158
+        },
+        {
+          "mot": "mitrailleuses…",
+          "t": 3.309
+        },
+        {
+          "mot": "contre",
+          "t": 4.319
+        },
+        {
+          "mot": "des",
+          "t": 4.632
+        },
+        {
+          "mot": "oiseaux.",
+          "t": 4.807
+        },
+        {
+          "mot": "Et",
+          "t": 5.677
+        },
+        {
+          "mot": "elle",
+          "t": 5.84
+        },
+        {
+          "mot": "va",
+          "t": 5.979
+        },
+        {
+          "mot": "perdre.",
+          "t": 6.13
+        }
+      ]
+    },
+    {
+      "id": "contexte",
+      "duree": 7.616,
+      "mots": [
+        {
+          "mot": "Après",
+          "t": 0.0
+        },
+        {
+          "mot": "la",
+          "t": 0.313
+        },
+        {
+          "mot": "Grande",
+          "t": 0.441
+        },
+        {
+          "mot": "Guerre,",
+          "t": 0.673
+        },
+        {
+          "mot": "d’anciens",
+          "t": 1.242
+        },
+        {
+          "mot": "soldats",
+          "t": 1.614
+        },
+        {
+          "mot": "deviennent",
+          "t": 2.02
+        },
+        {
+          "mot": "fermiers.",
+          "t": 2.38
+        },
+        {
+          "mot": "Mais",
+          "t": 3.286
+        },
+        {
+          "mot": "vingt",
+          "t": 3.495
+        },
+        {
+          "mot": "mille",
+          "t": 3.715
+        },
+        {
+          "mot": "émeus",
+          "t": 3.936
+        },
+        {
+          "mot": "envahissent",
+          "t": 4.551
+        },
+        {
+          "mot": "leurs",
+          "t": 5.178
+        },
+        {
+          "mot": "champs",
+          "t": 5.352
+        },
+        {
+          "mot": "de",
+          "t": 5.584
+        },
+        {
+          "mot": "blé",
+          "t": 5.7
+        },
+        {
+          "mot": "et",
+          "t": 6.142
+        },
+        {
+          "mot": "ravagent",
+          "t": 6.339
+        },
+        {
+          "mot": "tout.",
+          "t": 6.885
+        }
+      ]
+    },
+    {
+      "id": "renforts",
+      "duree": 7.802,
+      "mots": [
+        {
+          "mot": "Les",
+          "t": 0.0
+        },
+        {
+          "mot": "fermiers",
+          "t": 0.209
+        },
+        {
+          "mot": "réclament",
+          "t": 0.639
+        },
+        {
+          "mot": "l’armée.",
+          "t": 1.068
+        },
+        {
+          "mot": "Le",
+          "t": 1.776
+        },
+        {
+          "mot": "ministre",
+          "t": 1.904
+        },
+        {
+          "mot": "de",
+          "t": 2.299
+        },
+        {
+          "mot": "la",
+          "t": 2.403
+        },
+        {
+          "mot": "Défense",
+          "t": 2.519
+        },
+        {
+          "mot": "envoie",
+          "t": 3.042
+        },
+        {
+          "mot": "le",
+          "t": 3.425
+        },
+        {
+          "mot": "major",
+          "t": 3.541
+        },
+        {
+          "mot": "Meredith,",
+          "t": 3.855
+        },
+        {
+          "mot": "deux",
+          "t": 4.528
+        },
+        {
+          "mot": "soldats,",
+          "t": 4.737
+        },
+        {
+          "mot": "deux",
+          "t": 5.329
+        },
+        {
+          "mot": "mitrailleuses…",
+          "t": 5.48
+        },
+        {
+          "mot": "et",
+          "t": 6.42
+        },
+        {
+          "mot": "dix",
+          "t": 6.618
+        },
+        {
+          "mot": "mille",
+          "t": 6.769
+        },
+        {
+          "mot": "balles.",
+          "t": 6.978
+        }
+      ]
+    },
+    {
+      "id": "assaut",
+      "duree": 6.548,
+      "mots": [
+        {
+          "mot": "Novembre.",
+          "t": 0.0
+        },
+        {
+          "mot": "Premier",
+          "t": 1.509
+        },
+        {
+          "mot": "assaut",
+          "t": 1.881
+        },
+        {
+          "mot": ":",
+          "t": 2.276
+        },
+        {
+          "mot": "les",
+          "t": 2.589
+        },
+        {
+          "mot": "émeus",
+          "t": 2.833
+        },
+        {
+          "mot": "se",
+          "t": 3.1
+        },
+        {
+          "mot": "dispersent",
+          "t": 3.228
+        },
+        {
+          "mot": "dans",
+          "t": 3.68
+        },
+        {
+          "mot": "tous",
+          "t": 3.831
+        },
+        {
+          "mot": "les",
+          "t": 3.971
+        },
+        {
+          "mot": "sens.",
+          "t": 4.11
+        },
+        {
+          "mot": "Une",
+          "t": 4.818
+        },
+        {
+          "mot": "mitrailleuse",
+          "t": 5.027
+        },
+        {
+          "mot": "s’enraye.",
+          "t": 5.608
+        }
+      ]
+    },
+    {
+      "id": "camion",
+      "duree": 5.851,
+      "mots": [
+        {
+          "mot": "Le",
+          "t": 0.0
+        },
+        {
+          "mot": "major",
+          "t": 0.174
+        },
+        {
+          "mot": "installe",
+          "t": 0.488
+        },
+        {
+          "mot": "une",
+          "t": 0.824
+        },
+        {
+          "mot": "mitrailleuse",
+          "t": 0.917
+        },
+        {
+          "mot": "sur",
+          "t": 1.405
+        },
+        {
+          "mot": "un",
+          "t": 1.591
+        },
+        {
+          "mot": "camion.",
+          "t": 1.672
+        },
+        {
+          "mot": "Mais",
+          "t": 2.438
+        },
+        {
+          "mot": "les",
+          "t": 2.601
+        },
+        {
+          "mot": "émeus",
+          "t": 2.798
+        },
+        {
+          "mot": "courent",
+          "t": 3.065
+        },
+        {
+          "mot": "trop",
+          "t": 3.32
+        },
+        {
+          "mot": "vite,",
+          "t": 3.495
+        },
+        {
+          "mot": "et",
+          "t": 3.878
+        },
+        {
+          "mot": "ça",
+          "t": 4.04
+        },
+        {
+          "mot": "secoue",
+          "t": 4.226
+        },
+        {
+          "mot": "trop",
+          "t": 4.574
+        },
+        {
+          "mot": "pour",
+          "t": 4.841
+        },
+        {
+          "mot": "viser.",
+          "t": 5.016
+        }
+      ]
+    },
+    {
+      "id": "bilan",
+      "duree": 7.059,
+      "mots": [
+        {
+          "mot": "Bilan",
+          "t": 0.0
+        },
+        {
+          "mot": "selon",
+          "t": 0.441
+        },
+        {
+          "mot": "le",
+          "t": 0.731
+        },
+        {
+          "mot": "major",
+          "t": 0.813
+        },
+        {
+          "mot": ":",
+          "t": 1.335
+        },
+        {
+          "mot": "près",
+          "t": 1.614
+        },
+        {
+          "mot": "de",
+          "t": 1.8
+        },
+        {
+          "mot": "mille",
+          "t": 1.939
+        },
+        {
+          "mot": "émeus",
+          "t": 2.241
+        },
+        {
+          "mot": "abattus…",
+          "t": 2.577
+        },
+        {
+          "mot": "pour",
+          "t": 3.483
+        },
+        {
+          "mot": "presque",
+          "t": 3.646
+        },
+        {
+          "mot": "dix",
+          "t": 4.029
+        },
+        {
+          "mot": "mille",
+          "t": 4.168
+        },
+        {
+          "mot": "balles.",
+          "t": 4.354
+        },
+        {
+          "mot": "Dix",
+          "t": 5.294
+        },
+        {
+          "mot": "balles",
+          "t": 5.608
+        },
+        {
+          "mot": "par",
+          "t": 5.921
+        },
+        {
+          "mot": "oiseau.",
+          "t": 6.072
+        }
+      ]
+    },
+    {
+      "id": "citation",
+      "duree": 6.037,
+      "mots": [
+        {
+          "mot": "Il",
+          "t": 0.0
+        },
+        {
+          "mot": "l’avoue",
+          "t": 0.221
+        },
+        {
+          "mot": ":",
+          "t": 0.65
+        },
+        {
+          "mot": "ces",
+          "t": 0.871
+        },
+        {
+          "mot": "oiseaux",
+          "t": 1.103
+        },
+        {
+          "mot": "encaissent",
+          "t": 1.498
+        },
+        {
+          "mot": "les",
+          "t": 1.974
+        },
+        {
+          "mot": "balles",
+          "t": 2.09
+        },
+        {
+          "mot": "comme",
+          "t": 2.334
+        },
+        {
+          "mot": "des",
+          "t": 2.554
+        },
+        {
+          "mot": "chars",
+          "t": 2.705
+        },
+        {
+          "mot": "d’assaut.",
+          "t": 2.949
+        },
+        {
+          "mot": "Les",
+          "t": 3.913
+        },
+        {
+          "mot": "émeus,",
+          "t": 4.18
+        },
+        {
+          "mot": "eux,",
+          "t": 4.574
+        },
+        {
+          "mot": "sont",
+          "t": 4.957
+        },
+        {
+          "mot": "toujours",
+          "t": 5.236
+        },
+        {
+          "mot": "là.",
+          "t": 5.561
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "duree": 8.22,
+      "mots": [
+        {
+          "mot": "La",
+          "t": 0.0
+        },
+        {
+          "mot": "guerre",
+          "t": 0.163
+        },
+        {
+          "mot": "des",
+          "t": 0.395
+        },
+        {
+          "mot": "émeus",
+          "t": 0.58
+        },
+        {
+          "mot": ":",
+          "t": 0.848
+        },
+        {
+          "mot": "prouvée.",
+          "t": 1.01
+        },
+        {
+          "mot": "Les",
+          "t": 2.148
+        },
+        {
+          "mot": "émeus",
+          "t": 2.357
+        },
+        {
+          "mot": "vainqueurs",
+          "t": 2.577
+        },
+        {
+          "mot": ":",
+          "t": 3.019
+        },
+        {
+          "mot": "débattu.",
+          "t": 3.437
+        },
+        {
+          "mot": "Des",
+          "t": 4.377
+        },
+        {
+          "mot": "émeus",
+          "t": 4.586
+        },
+        {
+          "mot": "stratèges",
+          "t": 4.795
+        },
+        {
+          "mot": ":",
+          "t": 5.468
+        },
+        {
+          "mot": "légende.",
+          "t": 5.608
+        },
+        {
+          "mot": "Et",
+          "t": 6.467
+        },
+        {
+          "mot": "toi,",
+          "t": 6.629
+        },
+        {
+          "mot": "tu",
+          "t": 7.152
+        },
+        {
+          "mot": "parierais",
+          "t": 7.303
+        },
+        {
+          "mot": "sur",
+          "t": 7.697
+        },
+        {
+          "mot": "qui",
+          "t": 7.906
+        },
+        {
+          "mot": "?",
+          "t": 8.139
+        }
+      ]
+    }
+  ]
+}

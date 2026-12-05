@@ -136,3 +136,12 @@ test('ombre portée : suit le milieu d’un objet couché', () => {
   assert.ok(Math.abs(debout) < 5);
   assert.ok(Math.abs(couche - debout) > 100, `l'ombre doit se déplacer (${debout} → ${couche})`);
 });
+
+test('plan proche : un sol qui passe derrière la caméra est découpé, pas supprimé', () => {
+  const l = parse3D({ objects: [{ id: 'sol', geometry: { type: 'box', width: 60, height: 0.1, depth: 60 }, color: '#55aa55' }] });
+  const f = renderScene3D(l, compileObjects(l.objects), { orbit: 0, tilt: 20, distance: 3, target: { x: 0, y: 0, z: 0 } }, 0);
+  assert.ok(f.polys.length > 0, 'le dessus du sol doit rester visible');
+  const ys = f.polys.flatMap((p) => p.pts.filter((_, i) => i % 2 === 1));
+  assert.ok(Math.max(...ys) > l.height / 2, 'le sol découpé descend jusqu’au bas de l’image');
+  assert.ok(f.polys.every((p) => p.pts.every(Number.isFinite)));
+});
