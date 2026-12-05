@@ -145,3 +145,15 @@ test('plan proche : un sol qui passe derrière la caméra est découpé, pas sup
   assert.ok(Math.max(...ys) > l.height / 2, 'le sol découpé descend jusqu’au bas de l’image');
   assert.ok(f.polys.every((p) => p.pts.every(Number.isFinite)));
 });
+
+test('brouillard : le biais de profondeur change l’ordre de tri, pas la teinte', () => {
+  const l = parse3D({
+    fog: { color: '#ffffff', near: 5, far: 20 },
+    camera: { distance: 8, tilt: 30 },
+    objects: [{ id: 'eau', geometry: { type: 'box', width: 2, height: 0.1, depth: 2 }, color: '#0000ff', ground: true, depthBias: 60 }],
+  });
+  const f = renderScene3D(l, compileObjects(l.objects), { orbit: 0, tilt: 30, distance: 8, target: { x: 0, y: 0, z: 0 } }, 0);
+  const dessus = f.ground.reduce((a, p) => (p.fill.b > a.fill.b ? p : a));
+  assert.ok(dessus.fill.r < 120, `l'eau à 8 m ne doit pas être noyée dans le brouillard (r = ${Math.round(dessus.fill.r)})`);
+  assert.ok(dessus.depth > 60, 'le biais reste appliqué au tri');
+});

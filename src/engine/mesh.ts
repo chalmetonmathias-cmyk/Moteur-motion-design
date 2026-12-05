@@ -464,7 +464,8 @@ export function renderScene3D(layer: Scene3DLayer, objects: RObject3D[], cam: Ca
         if (py > y1) y1 = py;
       }
       if (x1 < -halfW || x0 > halfW || y1 < -halfH || y0 > halfH) return;
-      depth = depth / vz.length + bias;
+      // Profondeur réelle (brouillard) ; le biais ne sert qu'au tri du peintre.
+      depth /= vz.length;
 
       let col: RGBA;
       if (m.emissive) col = m.color;
@@ -493,7 +494,7 @@ export function renderScene3D(layer: Scene3DLayer, objects: RObject3D[], cam: Ca
         });
         for (let j = 0; j < from.length; j++) if (from[j]! >= 0 && encre[from[j]!]) ink.push(j, (j + 1) % from.length);
       }
-      (m.ground ? out.ground : out.polys).push({ pts, fill: col, ink, depth });
+      (m.ground ? out.ground : out.polys).push({ pts, fill: col, ink, depth: depth + bias });
     });
 
   };

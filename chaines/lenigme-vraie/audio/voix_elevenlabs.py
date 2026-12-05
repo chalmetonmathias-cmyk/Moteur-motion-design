@@ -4,6 +4,7 @@ Voix ElevenLabs d'un épisode, avec l'instant exact de chaque mot.
 
     python chaines/lenigme-vraie/audio/voix_elevenlabs.py <dossier_episode> --voice-id <ID>
     python chaines/lenigme-vraie/audio/voix_elevenlabs.py --liste-voix
+    … --seulement retour,croix   ne régénère que ces segments (les autres sont repris)
 
 Lit <dossier>/narration.json et, pour chaque segment, appelle
 /v1/text-to-speech/{voice_id}/with-timestamps (modèle multilingue, français).
@@ -67,6 +68,7 @@ def main():
     ap.add_argument("--model", default="eleven_multilingual_v2")
     ap.add_argument("--vitesse", type=float, default=1.0, help="0.7 à 1.2")
     ap.add_argument("--liste-voix", action="store_true")
+    ap.add_argument("--seulement", help="ids de segments à régénérer (séparés par des virgules) ; les autres sont repris de alignement.json")
     a = ap.parse_args()
 
     if a.liste_voix:
@@ -81,8 +83,16 @@ def main():
     out = a.episode / "voix"
     out.mkdir(exist_ok=True)
     result = {"voice_id": a.voice_id, "model": a.model, "segments": []}
+    seulement = set(a.seulement.split(",")) if a.seulement else None
+    ancien = {}
+    if seulement and (out / "alignement.json").exists():
+        ancien = {s["id"]: s for s in json.loads((out / "alignement.json").read_text(encoding="utf-8"))["segments"]}
     for k, seg in enumerate(segments):
         text = seg["texte_voix"]
+        if seulement and seg["id"] not in seulement and seg["id"] in ancien and (out / f"segment_{k:02d}.mp3").exists():
+            result["segments"].append(ancien[seg["id"]])
+            print(f"  {seg['id']:12} (repris)")
+            continue
         payload = {
             "text": text,
             "model_id": a.model,

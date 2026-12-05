@@ -1,0 +1,674 @@
+{
+  "voice_id": "5l4ttmr4SKNgi0HnOelT",
+  "model": "eleven_multilingual_v2",
+  "segments": [
+    {
+      "id": "accroche",
+      "duree": 8.22,
+      "mots": [
+        {
+          "mot": "1590.",
+          "t": 0.0
+        },
+        {
+          "mot": "Un",
+          "t": 1.904
+        },
+        {
+          "mot": "Anglais",
+          "t": 2.125
+        },
+        {
+          "mot": "revient",
+          "t": 2.485
+        },
+        {
+          "mot": "dans",
+          "t": 2.879
+        },
+        {
+          "mot": "sa",
+          "t": 3.042
+        },
+        {
+          "mot": "colonie",
+          "t": 3.193
+        },
+        {
+          "mot": "d’Amérique.",
+          "t": 3.541
+        },
+        {
+          "mot": "Cent",
+          "t": 4.644
+        },
+        {
+          "mot": "quinze",
+          "t": 4.992
+        },
+        {
+          "mot": "colons",
+          "t": 5.283
+        },
+        {
+          "mot": "ont",
+          "t": 5.619
+        },
+        {
+          "mot": "disparu…",
+          "t": 5.712
+        },
+        {
+          "mot": "dont",
+          "t": 6.444
+        },
+        {
+          "mot": "sa",
+          "t": 6.641
+        },
+        {
+          "mot": "petite-fille.",
+          "t": 6.769
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "duree": 9.009,
+      "mots": [
+        {
+          "mot": "Trois",
+          "t": 0.0
+        },
+        {
+          "mot": "ans",
+          "t": 0.313
+        },
+        {
+          "mot": "plus",
+          "t": 0.406
+        },
+        {
+          "mot": "tôt,",
+          "t": 0.569
+        },
+        {
+          "mot": "des",
+          "t": 1.057
+        },
+        {
+          "mot": "familles",
+          "t": 1.196
+        },
+        {
+          "mot": "anglaises",
+          "t": 1.602
+        },
+        {
+          "mot": "s’installent",
+          "t": 2.09
+        },
+        {
+          "mot": "sur",
+          "t": 2.67
+        },
+        {
+          "mot": "l’île",
+          "t": 2.856
+        },
+        {
+          "mot": "de",
+          "t": 3.065
+        },
+        {
+          "mot": "Roanoke.",
+          "t": 3.193
+        },
+        {
+          "mot": "Leur",
+          "t": 4.319
+        },
+        {
+          "mot": "gouverneur,",
+          "t": 4.516
+        },
+        {
+          "mot": "John",
+          "t": 5.294
+        },
+        {
+          "mot": "White,",
+          "t": 5.561
+        },
+        {
+          "mot": "y",
+          "t": 6.177
+        },
+        {
+          "mot": "voit",
+          "t": 6.304
+        },
+        {
+          "mot": "naître",
+          "t": 6.49
+        },
+        {
+          "mot": "sa",
+          "t": 6.78
+        },
+        {
+          "mot": "petite-fille,",
+          "t": 6.908
+        },
+        {
+          "mot": "Virginia.",
+          "t": 7.837
+        }
+      ]
+    },
+    {
+      "id": "depart",
+      "duree": 7.245,
+      "mots": [
+        {
+          "mot": "Les",
+          "t": 0.0
+        },
+        {
+          "mot": "vivres",
+          "t": 0.221
+        },
+        {
+          "mot": "manquent.",
+          "t": 0.557
+        },
+        {
+          "mot": "White",
+          "t": 1.881
+        },
+        {
+          "mot": "repart",
+          "t": 2.276
+        },
+        {
+          "mot": "chercher",
+          "t": 2.577
+        },
+        {
+          "mot": "de",
+          "t": 2.926
+        },
+        {
+          "mot": "l’aide",
+          "t": 3.042
+        },
+        {
+          "mot": "en",
+          "t": 3.309
+        },
+        {
+          "mot": "Angleterre…",
+          "t": 3.425
+        },
+        {
+          "mot": "mais",
+          "t": 4.481
+        },
+        {
+          "mot": "la",
+          "t": 4.632
+        },
+        {
+          "mot": "guerre",
+          "t": 4.76
+        },
+        {
+          "mot": "avec",
+          "t": 4.992
+        },
+        {
+          "mot": "l’Espagne",
+          "t": 5.19
+        },
+        {
+          "mot": "le",
+          "t": 5.631
+        },
+        {
+          "mot": "bloque",
+          "t": 5.747
+        },
+        {
+          "mot": "trois",
+          "t": 6.002
+        },
+        {
+          "mot": "ans.",
+          "t": 6.327
+        }
+      ]
+    },
+    {
+      "id": "retour",
+      "duree": 6.78,
+      "mots": [
+        {
+          "mot": "Il",
+          "t": 0.0
+        },
+        {
+          "mot": "débarque",
+          "t": 0.244
+        },
+        {
+          "mot": "enfin,",
+          "t": 0.569
+        },
+        {
+          "mot": "sonne",
+          "t": 1.161
+        },
+        {
+          "mot": "la",
+          "t": 1.405
+        },
+        {
+          "mot": "trompette,",
+          "t": 1.521
+        },
+        {
+          "mot": "chante",
+          "t": 2.206
+        },
+        {
+          "mot": "des",
+          "t": 2.531
+        },
+        {
+          "mot": "airs",
+          "t": 2.728
+        },
+        {
+          "mot": "anglais…",
+          "t": 2.926
+        },
+        {
+          "mot": "aucune",
+          "t": 3.553
+        },
+        {
+          "mot": "réponse.",
+          "t": 3.947
+        },
+        {
+          "mot": "Les",
+          "t": 4.888
+        },
+        {
+          "mot": "maisons",
+          "t": 5.062
+        },
+        {
+          "mot": "ont",
+          "t": 5.503
+        },
+        {
+          "mot": "été",
+          "t": 5.759
+        },
+        {
+          "mot": "démontées.",
+          "t": 5.933
+        }
+      ]
+    },
+    {
+      "id": "indice",
+      "duree": 6.548,
+      "mots": [
+        {
+          "mot": "Sur",
+          "t": 0.0
+        },
+        {
+          "mot": "un",
+          "t": 0.313
+        },
+        {
+          "mot": "poteau,",
+          "t": 0.395
+        },
+        {
+          "mot": "un",
+          "t": 0.871
+        },
+        {
+          "mot": "seul",
+          "t": 1.068
+        },
+        {
+          "mot": "mot",
+          "t": 1.265
+        },
+        {
+          "mot": "gravé",
+          "t": 1.393
+        },
+        {
+          "mot": ":",
+          "t": 1.8
+        },
+        {
+          "mot": "Croatoan.",
+          "t": 1.985
+        },
+        {
+          "mot": "Le",
+          "t": 3.437
+        },
+        {
+          "mot": "nom",
+          "t": 3.611
+        },
+        {
+          "mot": "d’une",
+          "t": 3.762
+        },
+        {
+          "mot": "île",
+          "t": 3.947
+        },
+        {
+          "mot": "voisine…",
+          "t": 4.075
+        },
+        {
+          "mot": "et",
+          "t": 5.132
+        },
+        {
+          "mot": "d’un",
+          "t": 5.306
+        },
+        {
+          "mot": "peuple",
+          "t": 5.48
+        },
+        {
+          "mot": "ami.",
+          "t": 5.759
+        }
+      ]
+    },
+    {
+      "id": "croix",
+      "duree": 6.084,
+      "mots": [
+        {
+          "mot": "Le",
+          "t": 0.0
+        },
+        {
+          "mot": "code",
+          "t": 0.174
+        },
+        {
+          "mot": "convenu",
+          "t": 0.406
+        },
+        {
+          "mot": ":",
+          "t": 0.871
+        },
+        {
+          "mot": "graver",
+          "t": 1.149
+        },
+        {
+          "mot": "la",
+          "t": 1.579
+        },
+        {
+          "mot": "destination…",
+          "t": 1.707
+        },
+        {
+          "mot": "et",
+          "t": 2.612
+        },
+        {
+          "mot": "une",
+          "t": 2.763
+        },
+        {
+          "mot": "croix",
+          "t": 2.902
+        },
+        {
+          "mot": "en",
+          "t": 3.158
+        },
+        {
+          "mot": "cas",
+          "t": 3.367
+        },
+        {
+          "mot": "de",
+          "t": 3.529
+        },
+        {
+          "mot": "danger.",
+          "t": 3.634
+        },
+        {
+          "mot": "Ici,",
+          "t": 4.377
+        },
+        {
+          "mot": "aucune",
+          "t": 4.934
+        },
+        {
+          "mot": "croix.",
+          "t": 5.352
+        }
+      ]
+    },
+    {
+      "id": "fouilles",
+      "duree": 7.802,
+      "mots": [
+        {
+          "mot": "Une",
+          "t": 0.0
+        },
+        {
+          "mot": "tempête",
+          "t": 0.255
+        },
+        {
+          "mot": "l’empêche",
+          "t": 0.673
+        },
+        {
+          "mot": "d’y",
+          "t": 1.08
+        },
+        {
+          "mot": "aller.",
+          "t": 1.207
+        },
+        {
+          "mot": "Il",
+          "t": 1.927
+        },
+        {
+          "mot": "ne",
+          "t": 2.136
+        },
+        {
+          "mot": "reverra",
+          "t": 2.252
+        },
+        {
+          "mot": "jamais",
+          "t": 2.624
+        },
+        {
+          "mot": "sa",
+          "t": 2.949
+        },
+        {
+          "mot": "famille.",
+          "t": 3.077
+        },
+        {
+          "mot": "Des",
+          "t": 4.145
+        },
+        {
+          "mot": "fouilles",
+          "t": 4.365
+        },
+        {
+          "mot": "ont",
+          "t": 4.748
+        },
+        {
+          "mot": "depuis",
+          "t": 4.957
+        },
+        {
+          "mot": "trouvé",
+          "t": 5.248
+        },
+        {
+          "mot": "des",
+          "t": 5.561
+        },
+        {
+          "mot": "objets",
+          "t": 5.747
+        },
+        {
+          "mot": "anglais",
+          "t": 6.072
+        },
+        {
+          "mot": "chez",
+          "t": 6.409
+        },
+        {
+          "mot": "les",
+          "t": 6.641
+        },
+        {
+          "mot": "Croatoans.",
+          "t": 6.769
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "duree": 8.963,
+      "mots": [
+        {
+          "mot": "La",
+          "t": 0.0
+        },
+        {
+          "mot": "colonie",
+          "t": 0.163
+        },
+        {
+          "mot": "disparue",
+          "t": 0.522
+        },
+        {
+          "mot": ":",
+          "t": 1.068
+        },
+        {
+          "mot": "prouvé.",
+          "t": 1.207
+        },
+        {
+          "mot": "Partis",
+          "t": 1.997
+        },
+        {
+          "mot": "chez",
+          "t": 2.392
+        },
+        {
+          "mot": "les",
+          "t": 2.554
+        },
+        {
+          "mot": "Croatoans",
+          "t": 2.67
+        },
+        {
+          "mot": ":",
+          "t": 3.274
+        },
+        {
+          "mot": "débattu.",
+          "t": 3.506
+        },
+        {
+          "mot": "Une",
+          "t": 4.423
+        },
+        {
+          "mot": "disparition",
+          "t": 4.621
+        },
+        {
+          "mot": "surnaturelle",
+          "t": 5.224
+        },
+        {
+          "mot": ":",
+          "t": 5.956
+        },
+        {
+          "mot": "légende.",
+          "t": 6.211
+        },
+        {
+          "mot": "Et",
+          "t": 6.943
+        },
+        {
+          "mot": "toi,",
+          "t": 7.117
+        },
+        {
+          "mot": "tu",
+          "t": 7.546
+        },
+        {
+          "mot": "crois",
+          "t": 7.674
+        },
+        {
+          "mot": "qu’ils",
+          "t": 7.86
+        },
+        {
+          "mot": "sont",
+          "t": 8.057
+        },
+        {
+          "mot": "où",
+          "t": 8.29
+        },
+        {
+          "mot": "?",
+          "t": 8.487
+        }
+      ]
+    }
+  ]
+}

@@ -245,6 +245,15 @@ export const eau3D = (id: string, x: number, z: number, r: number, o: Partial<Ob
   return { id, geometry: { type: 'cylinder', radiusTop: r, radiusBottom: r, height: 0.04, segments: 28 }, color: teinte ?? '#3fa7d6', x, y: 0.42, z, ground: true, outline: false, depthBias: -80, ...rest };
 };
 
+/**
+ * Mer : grille plate (origine au niveau de l'eau). Contrairement à un grand disque,
+ * chaque case prend son propre brouillard : la mer se fond dans l'horizon.
+ */
+export const mer3D = (id: string, o: Partial<Object3DInput> & { teinte?: string; taille?: number } = {}): Object3DInput => {
+  const { teinte, taille, ...rest } = o;
+  return { id, geometry: { type: 'terrain', width: taille ?? 260, depth: taille ?? 260, segments: 30, height: 0, seed: 1 }, color: teinte ?? '#3d9bd1', ground: true, outline: false, depthBias: 60, ...rest };
+};
+
 /** Bouffée de fumée / nuage (rocher clair, contour encré). */
 export const nuage3D = (id: string, seed: number, o: Partial<Object3DInput> & { teinte?: string } = {}): Object3DInput => {
   const { teinte, ...rest } = o;
