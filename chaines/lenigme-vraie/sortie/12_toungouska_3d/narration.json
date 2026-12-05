@@ -1,0 +1,67 @@
+{
+  "episode": "12_toungouska_3d",
+  "duree": 18.207,
+  "segments": [
+    {
+      "id": "accroche",
+      "start": 0,
+      "end": 7.591,
+      "text": "30 juin 1908, Sibérie. Une explosion des centaines de fois plus forte qu’Hiroshima. Et pourtant : *aucun cratère*.",
+      "times": [
+        0,
+        0.325,
+        0.604,
+        1.498,
+        2.357,
+        2.612,
+        3.123,
+        3.274,
+        3.727,
+        3.843,
+        4.029,
+        4.203,
+        4.423,
+        5.224,
+        5.387,
+        5.851,
+        6.037,
+        6.362
+      ],
+      "texte_voix": "30 juin 1908, Sibérie. Une explosion des centaines de fois plus forte qu’Hiroshima. Et pourtant : aucun cratère."
+    },
+    {
+      "id": "temoin",
+      "start": 7.591,
+      "end": 16.807,
+      "text": "À soixante-cinq kilomètres, un témoin voit le ciel se *fendre en deux*. Sa chemise semble prendre feu, et le souffle le projette à plusieurs mètres.",
+      "times": [
+        0,
+        0.197,
+        0.801,
+        1.579,
+        1.73,
+        2.148,
+        2.357,
+        2.485,
+        2.798,
+        2.972,
+        3.309,
+        3.425,
+        4.063,
+        4.272,
+        4.888,
+        5.283,
+        5.654,
+        6.188,
+        6.351,
+        6.49,
+        7.094,
+        7.256,
+        7.639,
+        7.697,
+        8.057
+      ],
+      "texte_voix": "À soixante-cinq kilomètres, un témoin voit le ciel se fendre en deux. Sa chemise semble prendre feu, et le souffle le projette à plusieurs mètres."
+    }
+  ]
+}

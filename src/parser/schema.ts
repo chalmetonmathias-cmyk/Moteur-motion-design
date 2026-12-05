@@ -21,7 +21,7 @@ export const THEME_KEYS = ['palette', 'fonts'] as const;
 export const SCENE_KEYS = ['id', 'start', 'duration', 'background', 'transitionIn', 'transitionOut', 'layers'] as const;
 export const TRANSITION_KEYS = ['type', 'duration', 'easing'] as const;
 
-export const LAYER_TYPES = ['text', 'path', 'image', 'group', 'component'] as const;
+export const LAYER_TYPES = ['text', 'path', 'image', 'group', 'component', 'scene3d'] as const;
 export type LayerType = (typeof LAYER_TYPES)[number];
 
 export const BASE_LAYER_KEYS = [
@@ -88,6 +88,7 @@ export const LAYER_KEYS: Record<LayerType, readonly string[]> = {
   image: [...BASE_LAYER_KEYS, 'src', 'width', 'height', 'size'],
   group: [...BASE_LAYER_KEYS, 'layers'],
   component: [...BASE_LAYER_KEYS, 'ref', 'props'],
+  scene3d: [...BASE_LAYER_KEYS, 'width', 'height', 'camera', 'light', 'outline', 'fog', 'objects'],
 };
 
 /** Propriétés animables communes à tous les calques. */
@@ -99,6 +100,7 @@ export const TYPE_ANIMATABLE: Record<Exclude<LayerType, 'component'>, readonly s
   path: ['fill', 'stroke', 'strokeWidth', 'strokeDashoffset', 'd'],
   image: [],
   group: [],
+  scene3d: ['orbit', 'tilt', 'distance', 'targetX', 'targetY', 'targetZ'],
 };
 
 export const KEYFRAME_KEYS = [
@@ -112,7 +114,34 @@ export const KEYFRAME_KEYS = [
   'strokeDashoffset',
   'value',
   'd',
+  'orbit',
+  'tilt',
+  'distance',
+  'targetX',
+  'targetY',
+  'targetZ',
 ] as const;
+
+/* ───────────── 3D ───────────── */
+export const CAMERA3D_KEYS = ['fov', 'target', 'orbit', 'tilt', 'distance'] as const;
+export const LIGHT3D_KEYS = ['direction', 'ambient', 'bands', 'shadowColor'] as const;
+export const OUTLINE3D_KEYS = ['color', 'width', 'crease'] as const;
+export const FOG3D_KEYS = ['color', 'near', 'far'] as const;
+/** Propriétés numériques d'un objet 3D (statiques et animables). */
+export const OBJECT3D_NUMBERS = ['x', 'y', 'z', 'rotateX', 'rotateY', 'rotate', 'scale', 'scaleX', 'scaleY', 'scaleZ', 'opacity'] as const;
+export const OBJECT3D_KEYS = ['id', 'geometry', 'color', ...OBJECT3D_NUMBERS, 'keyframes', 'children', 'shadow', 'emissive', 'ground', 'outline', 'depthBias'] as const;
+export const KEYFRAME3D_KEYS = ['t', 'easing', ...OBJECT3D_NUMBERS] as const;
+export const GEOMETRY3D_TYPES = ['box', 'sphere', 'cylinder', 'cone', 'rock', 'terrain', 'prism'] as const;
+/** Paramètres de chaque géométrie : [nom, défaut, minimum strict (> min)]. `points` (prism) est traité à part. */
+export const GEOMETRY3D_PARAMS: Record<(typeof GEOMETRY3D_TYPES)[number], readonly (readonly [string, number, number])[]> = {
+  box: [['width', 1, 0], ['height', 1, 0], ['depth', 1, 0]],
+  sphere: [['radius', 1, 0], ['detail', 1, -1]],
+  cylinder: [['radiusTop', 0.5, -1], ['radiusBottom', 0.5, -1], ['height', 1, 0], ['segments', 8, 2]],
+  cone: [['radius', 0.5, 0], ['height', 1, 0], ['segments', 8, 2]],
+  rock: [['radius', 1, 0], ['detail', 1, -1], ['roughness', 0.25, -1], ['seed', 1, -1e9]],
+  terrain: [['width', 20, 0], ['depth', 20, 0], ['segments', 12, 0], ['height', 1, -1e9], ['seed', 1, -1e9]],
+  prism: [['depth', 1, 0]],
+};
 
 export const SPLIT_KEYS = ['by', 'mode', 'start', 'stagger', 'duration', 'easing', 'order', 'from', 'cursor', 'mask'] as const;
 export const SPLIT_FROM_KEYS = ['opacity', 'x', 'y', 'scale', 'rotate'] as const;

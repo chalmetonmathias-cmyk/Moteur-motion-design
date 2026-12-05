@@ -103,6 +103,13 @@ export interface KeyframeInput {
   value?: number;
   /** Morphing : nouveau tracé (path) — chaîne SVG ou forme. */
   d?: string | ShapeInput;
+  /** Caméra d'un calque scene3d : orbite (°), inclinaison (°), distance, point visé. */
+  orbit?: number;
+  tilt?: number;
+  distance?: number;
+  targetX?: number;
+  targetY?: number;
+  targetZ?: number;
 }
 
 export type ClipDirection =
@@ -242,7 +249,91 @@ export interface ComponentLayerInput extends LayerBaseInput {
   props?: Record<string, unknown>;
 }
 
-export type LayerInput = TextLayerInput | PathLayerInput | ImageLayerInput | GroupLayerInput | ComponentLayerInput;
+/* ───────────── 3D (calque scene3d) ───────────── */
+
+export interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+/** Géométries low-poly générées par le moteur (unités "monde", y vers le haut). */
+export type Geometry3DInput =
+  | { type: 'box'; width?: number; height?: number; depth?: number }
+  | { type: 'sphere'; radius?: number; detail?: number }
+  | { type: 'cylinder'; radiusTop?: number; radiusBottom?: number; height?: number; segments?: number }
+  | { type: 'cone'; radius?: number; height?: number; segments?: number }
+  | { type: 'rock'; radius?: number; detail?: number; roughness?: number; seed?: number }
+  | { type: 'terrain'; width?: number; depth?: number; segments?: number; height?: number; seed?: number }
+  | { type: 'prism'; points: number[]; depth?: number };
+
+/** Keyframe d'un objet 3D (t relatif au début du calque scene3d). */
+export interface Keyframe3DInput {
+  t: number;
+  easing?: EasingInput;
+  x?: number;
+  y?: number;
+  z?: number;
+  rotateX?: number;
+  rotateY?: number;
+  rotate?: number;
+  scale?: number;
+  scaleX?: number;
+  scaleY?: number;
+  scaleZ?: number;
+  opacity?: number;
+}
+
+export interface Object3DInput {
+  id?: string;
+  /** Absent = simple pivot qui articule ses `children` (bras, tête…). */
+  geometry?: Geometry3DInput;
+  /** Couleur en pleine lumière (l'ombre propre est teintée par `light.shadowColor`). */
+  color?: ColorInput;
+  x?: number;
+  y?: number;
+  z?: number;
+  /** Rotations en degrés : rotateY (lacet), rotateX (tangage), rotate (roulis, axe Z). */
+  rotateX?: number;
+  rotateY?: number;
+  rotate?: number;
+  scale?: number;
+  scaleX?: number;
+  scaleY?: number;
+  scaleZ?: number;
+  opacity?: number;
+  keyframes?: Keyframe3DInput[];
+  children?: Object3DInput[];
+  /** Ombre portée (tache au sol, plan y = 0). */
+  shadow?: boolean;
+  /** Ignore la lumière (feu, lueurs). */
+  emissive?: boolean;
+  /** Sol : dessiné avant les autres objets (et avant les ombres portées). */
+  ground?: boolean;
+  /** Contour encré de l'objet (défaut : celui du calque). */
+  outline?: boolean;
+  /** Décalage de profondeur pour le tri (négatif = passe devant) : portes, fenêtres, décors plaqués. S'ajoute à celui des parents. */
+  depthBias?: number;
+}
+
+export interface Scene3DLayerInput extends LayerBaseInput {
+  type: 'scene3d';
+  /** Taille de la fenêtre 3D (px), centrée sur `anchor`. Défaut : tout le canvas. */
+  width?: number;
+  height?: number;
+  /** Caméra en orbite autour de `target` ; orbit/tilt/distance et targetX/Y/Z (keyframes) sont animables. */
+  camera?: { fov?: number; target?: Vec3; orbit?: number; tilt?: number; distance?: number };
+  /** `direction` pointe VERS la lumière ; `bands` = paliers d'ombrage (style dessin animé, 0 = continu) ;
+   *  `shadowColor` = teinte MULTIPLIÉE sur les faces à l'ombre (claire et colorée = ombre de dessin animé). */
+  light?: { direction?: Vec3; ambient?: number; bands?: number; shadowColor?: ColorInput };
+  /** Contour encré (silhouette + arêtes vives). `false` pour le désactiver. */
+  outline?: { color?: ColorInput; width?: number; crease?: number } | false;
+  /** Brume de profondeur (perspective atmosphérique). */
+  fog?: { color?: ColorInput; near?: number; far?: number };
+  objects: Object3DInput[];
+}
+
+export type LayerInput = TextLayerInput | PathLayerInput | ImageLayerInput | GroupLayerInput | ComponentLayerInput | Scene3DLayerInput;
 
 export type TransitionType =
   | 'none'
@@ -335,6 +426,17 @@ export const NUMBER_PROPS = [
   'strokeDashoffset',
   'clipProgress',
   'value',
+  // 3D : objets (z, rotations, échelle en profondeur) et caméra du calque scene3d.
+  'z',
+  'rotateX',
+  'rotateY',
+  'scaleZ',
+  'orbit',
+  'tilt',
+  'distance',
+  'targetX',
+  'targetY',
+  'targetZ',
 ] as const;
 export type NumberProp = (typeof NUMBER_PROPS)[number];
 
@@ -437,7 +539,42 @@ export interface GroupLayer extends LayerBase {
   component?: string;
 }
 
-export type Layer = TextLayer | PathLayer | ImageLayer | GroupLayer;
+export type Geometry3D =
+  | { type: 'box'; width: number; height: number; depth: number }
+  | { type: 'sphere'; radius: number; detail: number }
+  | { type: 'cylinder'; radiusTop: number; radiusBottom: number; height: number; segments: number }
+  | { type: 'rock'; radius: number; detail: number; roughness: number; seed: number }
+  | { type: 'terrain'; width: number; depth: number; segments: number; height: number; seed: number }
+  | { type: 'prism'; points: number[]; depth: number };
+
+export interface Object3D {
+  id: string;
+  path: string;
+  geometry?: Geometry3D;
+  color: RGBA;
+  /** Valeurs au repos (x, y, z, rotateX, rotateY, rotate, scale, scaleX/Y/Z, opacity). */
+  base: Record<NumberProp, number>;
+  keyframes: Keyframe[];
+  children: Object3D[];
+  shadow: boolean;
+  emissive: boolean;
+  ground: boolean;
+  outline: boolean;
+  depthBias: number;
+}
+
+export interface Scene3DLayer extends LayerBase {
+  type: 'scene3d';
+  width: number;
+  height: number;
+  camera: { fov: number; target: Vec3 };
+  light: { direction: Vec3; ambient: number; bands: number; shadowColor: RGBA };
+  outline?: { color: RGBA; width: number; crease: number };
+  fog?: { color: RGBA; near: number; far: number };
+  objects: Object3D[];
+}
+
+export type Layer = TextLayer | PathLayer | ImageLayer | GroupLayer | Scene3DLayer;
 
 export interface Transition {
   type: TransitionType;

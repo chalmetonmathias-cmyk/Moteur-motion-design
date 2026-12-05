@@ -279,7 +279,24 @@ export const X = 0.3;
  * Outils communs à tous les épisodes, liés à leur narration : recalage sur la
  * voix, scènes calées sur les segments, sous-titres, verdict et carte de fin.
  */
-export function atelier(narration: Segment[], totalPrevu: number) {
+export interface Habillage {
+  /** Fond des scènes (défaut : nuit dorée de la charte). */
+  background?: PaintInput;
+  /** Calques posés sous ceux de la scène (défaut : halo doré + poussières). */
+  dessous?: (id: string, dur: number, index: number) => LayerInput[];
+  /** Calques posés au-dessus (défaut : vignette). */
+  dessus?: (id: string, dur: number) => LayerInput[];
+}
+
+const HABILLAGE_NUIT: Required<Habillage> = {
+  background: sceneBackground,
+  dessous: (id, dur, i) => [glow(`${id}-glow`, CX, 820, 620, dur), dust(`${id}-dust`, dur, i + 3)],
+  dessus: () => [vignette()],
+};
+
+export function atelier(narration: Segment[], totalPrevu: number, o: { habillage?: Habillage; minTotal?: number } = {}) {
+  const hab = { ...HABILLAGE_NUIT, ...o.habillage };
+  const minTotal = o.minTotal ?? 61;
   const planned = narration.map((s) => s.end - s.start);
   const cues: AudioCue[] = [];
   let total = totalPrevu;
@@ -309,7 +326,7 @@ export function atelier(narration: Segment[], totalPrevu: number) {
       s.times = v && v.mots.length === nWords ? v.mots.map((m) => m.t) : undefined;
     });
     // Creator Rewards : jamais moins de 61 s (on allonge la carte de fin si besoin).
-    total = +Math.max(t + 1.4, 61).toFixed(3); // carte de fin après la dernière phrase
+    total = +Math.max(t + 1.4, minTotal).toFixed(3); // carte de fin après la dernière phrase
   }
 
   /** Scène calée sur un segment : fond, halo, poussières, calques, vignette. */
@@ -323,9 +340,9 @@ export function atelier(narration: Segment[], totalPrevu: number) {
       id,
       start: s.start,
       duration: +(end - s.start).toFixed(3),
-      background: sceneBackground,
+      background: hab.background,
       ...(out ? { transitionOut: out } : {}),
-      layers: [glow(`${id}-glow`, CX, 820, 620, end - s.start), dust(`${id}-dust`, end - s.start, i + 3), ...layers, vignette()],
+      layers: [...hab.dessous(id, end - s.start, i), ...layers, ...hab.dessus(id, end - s.start)],
     };
   }
 
@@ -391,10 +408,10 @@ export function atelier(narration: Segment[], totalPrevu: number) {
 
 /* ═══════════════════════ Storyboard ═══════════════════════ */
 
-export function episode(title: string, scenes: SceneInput[], overlays: LayerInput[]): StoryboardInput {
+export function episode(title: string, scenes: SceneInput[], overlays: LayerInput[], o: { fonts?: string[]; grain?: number } = {}): StoryboardInput {
   return {
-    meta: { title, width: W, height: H, fps: 60, background: P.background, safeArea: { ...SAFE }, grain: 0.06 },
-    theme: { palette: { ...P }, fonts: [F.title, F.ui, F.typewriter] },
+    meta: { title, width: W, height: H, fps: 60, background: P.background, safeArea: { ...SAFE }, grain: o.grain ?? 0.06 },
+    theme: { palette: { ...P }, fonts: [F.title, F.ui, F.typewriter, ...(o.fonts ?? [])] },
     assets: { logo: './assets/enigme/logo.svg' },
     scenes,
     overlays,

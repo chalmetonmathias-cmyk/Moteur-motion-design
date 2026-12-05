@@ -88,7 +88,9 @@ def main():
         (55, [D2, D2 * 1.5, D2 * 2, F2 * 2]),           # Dm (verdict)
     ]
     for k, (start, freqs) in enumerate(chords):
-        end = chords[k + 1][0] if k + 1 < len(chords) else total
+        if start >= total:  # extrait court : accords suivants hors vidéo
+            break
+        end = min(chords[k + 1][0] if k + 1 < len(chords) else total, total)
         dur = end - start + 2.0
         env = np.ones(int(dur * SR))
         fade = int(1.8 * SR)

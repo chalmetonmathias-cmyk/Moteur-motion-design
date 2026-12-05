@@ -29,6 +29,9 @@ import type {
   RGBA,
   SafeArea,
   Scene,
+  Scene3DLayer,
+  Geometry3D,
+  Object3D,
   Shadow,
   ShapeInput,
   SplitSpec,
@@ -36,6 +39,7 @@ import type {
   Transition,
   TransitionType,
   Vec2,
+  Vec3,
 } from '../types/storyboard.ts';
 import { NONE, parseColor } from '../engine/color.ts';
 import { EASING_NAMES, parseEasing } from '../engine/easing.ts';
@@ -44,7 +48,16 @@ import { getComponent, listComponents } from '../components/index.ts';
 import type { ResolvedProps } from '../components/types.ts';
 import {
   BLEND_MODES,
+  CAMERA3D_KEYS,
   CLIP_DIRECTIONS,
+  FOG3D_KEYS,
+  GEOMETRY3D_PARAMS,
+  GEOMETRY3D_TYPES,
+  KEYFRAME3D_KEYS,
+  LIGHT3D_KEYS,
+  OBJECT3D_KEYS,
+  OBJECT3D_NUMBERS,
+  OUTLINE3D_KEYS,
   COMMON_ANIMATABLE,
   DEFAULTS,
   KEYFRAME_KEYS,
@@ -376,6 +389,8 @@ function parseLayer(ctx: Ctx, raw: unknown, path: string, index: number): Layer 
         return parseGroup(ctx, raw, path, index);
       case 'component':
         return parseComponent(ctx, raw, path, index);
+      case 'scene3d':
+        return parseScene3D(ctx, raw, path, index);
     }
   } finally {
     ctx.depth--;
@@ -412,6 +427,16 @@ function parseBase(ctx: Ctx, o: Obj, path: string, type: Exclude<LayerType, 'com
     strokeWidth: 0,
     strokeDashoffset: 0,
     value: 0,
+    z: 0,
+    rotateX: 0,
+    rotateY: 0,
+    scaleZ: 1,
+    orbit: 0,
+    tilt: 0,
+    distance: 10,
+    targetX: 0,
+    targetY: 0,
+    targetZ: 0,
   };
 
   const keyframes = o.keyframes === undefined ? [] : parseKeyframes(ctx, o.keyframes, join(path, 'keyframes'), type);
@@ -694,6 +719,212 @@ function parseGroup(ctx: Ctx, o: Obj, path: string, index: number): GroupLayer {
   const layersRaw = readArray(ctx.v, o, 'layers', path, true) ?? [];
   if (Array.isArray(o.layers) && layersRaw.length === 0) ctx.v.warn(join(path, 'layers'), 'groupe vide.');
   return { ...base, type: 'group', layers: parseLayers(ctx, layersRaw, join(path, 'layers')) };
+}
+
+/* ─────────────── scene3d ─────────────── */
+
+function readVec3(v: Validator, raw: unknown, path: string): Vec3 | undefined {
+  if (!isObj(raw)) {
+    v.error(path, `doit être un objet { "x": nombre, "y": nombre, "z": nombre } (reçu : ${describe(raw)}).`);
+    return undefined;
+  }
+  checkKeys(v, raw, path, ['x', 'y', 'z']);
+  const x = readNumber(v, raw, 'x', path, 0), y = readNumber(v, raw, 'y', path, 0), z = readNumber(v, raw, 'z', path, 0);
+  return { x, y, z };
+}
+
+/** Sous-objet optionnel : `undefined` si absent ou invalide (erreur signalée). */
+function subObject(v: Validator, o: Obj, key: string, path: string, keys: readonly string[], shape: string): Obj | undefined {
+  if (o[key] === undefined) return undefined;
+  const p = join(path, key);
+  if (!isObj(o[key])) {
+    v.error(p, `doit être un objet ${shape} (reçu : ${describe(o[key])}).`);
+    return undefined;
+  }
+  checkKeys(v, o[key] as Obj, p, keys);
+  return o[key] as Obj;
+}
+
+function parseScene3D(ctx: Ctx, o: Obj, path: string, index: number): Scene3DLayer {
+  const { v } = ctx;
+  const base = parseBase(ctx, o, path, 'scene3d', index, { x: ctx.width / 2, y: ctx.height / 2 });
+  const width = readNumber(v, o, 'width', path, ctx.width, { gt: 0 });
+  const height = readNumber(v, o, 'height', path, ctx.height, { gt: 0 });
+
+  const cam = subObject(v, o, 'camera', path, CAMERA3D_KEYS, '{ fov, target, orbit, tilt, distance }') ?? {};
+  const cp = join(path, 'camera');
+  const camera = {
+    fov: readNumber(v, cam, 'fov', cp, 40, { gt: 1, max: 170 }),
+    target: cam.target === undefined ? { x: 0, y: 0, z: 0 } : (readVec3(v, cam.target, join(cp, 'target')) ?? { x: 0, y: 0, z: 0 }),
+  };
+  base.base.targetX = camera.target.x;
+  base.base.targetY = camera.target.y;
+  base.base.targetZ = camera.target.z;
+  base.base.orbit = readNumber(v, cam, 'orbit', cp, 0);
+  base.base.tilt = readNumber(v, cam, 'tilt', cp, 15, { min: -89, max: 89 });
+  base.base.distance = readNumber(v, cam, 'distance', cp, 10, { gt: 0 });
+
+  const li = subObject(v, o, 'light', path, LIGHT3D_KEYS, '{ direction, ambient, bands, shadowColor }') ?? {};
+  const lp = join(path, 'light');
+  const light = {
+    direction: li.direction === undefined ? { x: -0.5, y: 1, z: 0.6 } : (readVec3(v, li.direction, join(lp, 'direction')) ?? { x: -0.5, y: 1, z: 0.6 }),
+    ambient: readNumber(v, li, 'ambient', lp, 0.45, { min: 0, max: 1 }),
+    bands: readNumber(v, li, 'bands', lp, 3, { min: 0, max: 16, integer: true }),
+    shadowColor: li.shadowColor === undefined ? { r: 118, g: 104, b: 176, a: 1 } : (resolveColor(ctx, li.shadowColor, join(lp, 'shadowColor')) ?? { r: 118, g: 104, b: 176, a: 1 }),
+  };
+
+  let outline: Scene3DLayer['outline'] = { color: { r: 24, g: 18, b: 38, a: 1 }, width: 3, crease: 50 };
+  if (o.outline === false) outline = undefined;
+  else {
+    const ol = subObject(v, o, 'outline', path, OUTLINE3D_KEYS, '{ color, width, crease } ou false');
+    if (ol) {
+      const op = join(path, 'outline');
+      outline = {
+        color: ol.color === undefined ? outline.color : (resolveColor(ctx, ol.color, join(op, 'color')) ?? outline.color),
+        width: readNumber(v, ol, 'width', op, 3, { min: 0 }),
+        crease: readNumber(v, ol, 'crease', op, 50, { min: 0, max: 180 }),
+      };
+    }
+  }
+
+  let fog: Scene3DLayer['fog'];
+  const fo = subObject(v, o, 'fog', path, FOG3D_KEYS, '{ color, near, far }');
+  if (fo) {
+    const fp = join(path, 'fog');
+    const near = readNumber(v, fo, 'near', fp, 10, { min: 0 });
+    fog = {
+      color: fo.color === undefined ? { r: 255, g: 255, b: 255, a: 1 } : (resolveColor(ctx, fo.color, join(fp, 'color')) ?? { r: 255, g: 255, b: 255, a: 1 }),
+      near,
+      far: readNumber(v, fo, 'far', fp, near + 30, { gt: near }),
+    };
+  }
+
+  const raws = readArray(v, o, 'objects', path, true) ?? [];
+  if (Array.isArray(o.objects) && raws.length === 0) v.warn(join(path, 'objects'), 'scène 3D sans objet.');
+  const objects = parseObjects3D(ctx, raws, join(path, 'objects'), 0);
+  return { ...base, type: 'scene3d', width, height, camera, light, outline, fog, objects };
+}
+
+function parseObjects3D(ctx: Ctx, raws: unknown[], path: string, depth: number): Object3D[] {
+  const out: Object3D[] = [];
+  raws.forEach((raw, i) => {
+    const o = parseObject3D(ctx, raw, join(path, i), i, depth);
+    if (o) out.push(o);
+  });
+  return out;
+}
+
+function parseObject3D(ctx: Ctx, raw: unknown, path: string, index: number, depth: number): Object3D | null {
+  const { v } = ctx;
+  if (!isObj(raw)) {
+    v.error(path, `un objet 3D doit être un objet { geometry, color, x, y, z… } (reçu : ${describe(raw)}).`);
+    return null;
+  }
+  if (depth > MAX_DEPTH) {
+    v.error(path, `imbrication 3D trop profonde (> ${MAX_DEPTH} niveaux).`);
+    return null;
+  }
+  checkKeys(v, raw, path, OBJECT3D_KEYS);
+  const geometry = raw.geometry === undefined ? undefined : parseGeometry3D(ctx, raw.geometry, join(path, 'geometry'));
+  const base = {} as Record<NumberProp, number>;
+  for (const k of OBJECT3D_NUMBERS) {
+    const def = k.startsWith('scale') || k === 'opacity' ? 1 : 0;
+    base[k] = readNumber(v, raw, k, path, def, k === 'opacity' ? { min: 0, max: 1 } : {});
+  }
+  const children = raw.children === undefined ? [] : parseObjects3D(ctx, readArray(v, raw, 'children', path, false) ?? [], join(path, 'children'), depth + 1);
+  if (!geometry && children.length === 0 && raw.geometry === undefined) v.warn(path, 'objet sans « geometry » ni « children » : rien à dessiner.');
+  return {
+    id: readString(v, raw, 'id', path, `objet-${index + 1}`),
+    path,
+    geometry,
+    color: raw.color === undefined ? { r: 200, g: 200, b: 210, a: 1 } : (resolveColor(ctx, raw.color, join(path, 'color')) ?? { r: 200, g: 200, b: 210, a: 1 }),
+    base,
+    keyframes: raw.keyframes === undefined ? [] : parseKeyframes3D(ctx, raw.keyframes, join(path, 'keyframes')),
+    children,
+    shadow: readBool(v, raw, 'shadow', path, false),
+    emissive: readBool(v, raw, 'emissive', path, false),
+    ground: readBool(v, raw, 'ground', path, false),
+    outline: readBool(v, raw, 'outline', path, true),
+    depthBias: readNumber(v, raw, 'depthBias', path, 0),
+  };
+}
+
+function parseGeometry3D(ctx: Ctx, raw: unknown, path: string): Geometry3D | undefined {
+  const { v } = ctx;
+  if (!isObj(raw)) {
+    v.error(path, `doit être un objet { "type": ${GEOMETRY3D_TYPES.join(' | ')}, … } (reçu : ${describe(raw)}).`);
+    return undefined;
+  }
+  if (raw.type === undefined) {
+    v.error(join(path, 'type'), `propriété obligatoire manquante. Attendu : ${GEOMETRY3D_TYPES.join(', ')}.`);
+    return undefined;
+  }
+  const type = readEnum<(typeof GEOMETRY3D_TYPES)[number] | ''>(v, raw, 'type', path, GEOMETRY3D_TYPES, '');
+  if (type === '') return undefined;
+  const params = GEOMETRY3D_PARAMS[type];
+  checkKeys(v, raw, path, ['type', ...params.map((p) => p[0]), ...(type === 'prism' ? ['points'] : [])]);
+  const g: Record<string, number> = {};
+  for (const [name, def, gt] of params) {
+    const integer = name === 'segments' || name === 'detail';
+    g[name] = readNumber(v, raw, name, path, def, { gt, integer, ...(name === 'detail' ? { max: 4 } : name === 'segments' ? { max: 96 } : {}) });
+  }
+  switch (type) {
+    case 'cone':
+      return { type: 'cylinder', radiusTop: 0, radiusBottom: g.radius!, height: g.height!, segments: g.segments! };
+    case 'cylinder':
+      if (g.radiusTop! <= 0 && g.radiusBottom! <= 0) v.error(path, 'radiusTop et radiusBottom ne peuvent pas être tous deux nuls.');
+      return { type, radiusTop: Math.max(0, g.radiusTop!), radiusBottom: Math.max(0, g.radiusBottom!), height: g.height!, segments: g.segments! };
+    case 'prism': {
+      const pts = readArray(v, raw, 'points', path, true);
+      const points: number[] = [];
+      pts?.forEach((n, i) => {
+        if (typeof n !== 'number' || !Number.isFinite(n)) v.error(join(join(path, 'points'), i), `nombre attendu (reçu : ${describe(n)}).`);
+        else points.push(n);
+      });
+      if (pts && (points.length < 6 || points.length % 2)) {
+        v.error(join(path, 'points'), `liste plate [x1, y1, x2, y2, …] d'au moins 3 points attendue (reçu : ${points.length} nombres).`);
+        return undefined;
+      }
+      return pts ? { type, points, depth: g.depth! } : undefined;
+    }
+    case 'box':
+      return { type, width: g.width!, height: g.height!, depth: g.depth! };
+    case 'sphere':
+      return { type, radius: g.radius!, detail: g.detail! };
+    case 'rock':
+      return { type, radius: g.radius!, detail: g.detail!, roughness: Math.min(0.9, Math.max(0, g.roughness!)), seed: g.seed! };
+    case 'terrain':
+      return { type, width: g.width!, depth: g.depth!, segments: Math.max(1, g.segments!), height: g.height!, seed: g.seed! };
+  }
+}
+
+function parseKeyframes3D(ctx: Ctx, raw: unknown, path: string): Keyframe[] {
+  const { v } = ctx;
+  if (!Array.isArray(raw)) {
+    v.error(path, `doit être un tableau de keyframes (reçu : ${describe(raw)}).`);
+    return [];
+  }
+  const out: Keyframe[] = [];
+  raw.forEach((kr, i) => {
+    const p = join(path, i);
+    if (!isObj(kr)) {
+      v.error(p, `une keyframe doit être un objet { "t": …, propriétés… } (reçu : ${describe(kr)}).`);
+      return;
+    }
+    checkKeys(v, kr, p, KEYFRAME3D_KEYS);
+    const t = reqNumber(v, kr, 't', p, { min: 0 });
+    if (t === undefined) return;
+    const kf: Keyframe = { t, easing: resolveEasing(ctx, kr.easing, join(p, 'easing'), DEFAULTS.keyframeEasing), numbers: {}, paints: {} };
+    for (const key of OBJECT3D_NUMBERS) {
+      if (kr[key] === undefined) continue;
+      const val = kr[key];
+      if (typeof val !== 'number' || !Number.isFinite(val)) v.error(join(p, key), `nombre attendu (reçu : ${describe(val)}).`);
+      else kf.numbers[key] = val;
+    }
+    if (Object.keys(kf.numbers).length === 0) v.warn(p, 'keyframe sans propriété animée.');
+    out.push(kf);
+  });
+  return out.map((k, i) => [k, i] as const).sort((a, b) => a[0].t - b[0].t || a[1] - b[1]).map(([k]) => k);
 }
 
 /* ─────────────── component ─────────────── */

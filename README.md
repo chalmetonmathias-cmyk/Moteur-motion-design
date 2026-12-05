@@ -98,6 +98,7 @@ src/
     color.ts          couleurs, gradients, interpolation de peintures
     text-layout.ts    mise en page du texte (crénage, letter-spacing, split, surlignage, compteurs)
     transitions.ts    fade, slide, zoom, wipe, circle, flash, glitch
+    mesh.ts           3D low-poly du calque scene3d : maillages, caméra, cel-shading, encrage, ombres
     runtime.ts        compilation modèle → structures d'exécution (caches Path2D, pistes…)
     assets.ts         préchargement polices (Google Fonts) + images
   parser/
@@ -114,7 +115,7 @@ src/
   main.ts · style.css
 scripts/              générateur des exemples, render.mjs (rendu en ligne de commande), verify-exports.cjs
 chaines/              chaînes TikTok raccordées au moteur (lenigme-vraie : épisodes, audio, production)
-tests/                tests node:test (parser, moteur, exporter, cahier des charges des exemples)
+tests/                tests node:test (parser, moteur, 3D, exporter, cahier des charges des exemples)
 public/assets/        SVG des exemples (logos, produit, avatars…)
 ```
 
@@ -218,7 +219,7 @@ storyboard.json ──parse/valide──▶ Storyboard normalisé ──préchar
 | Clé | Défaut | Description |
 |---|---|---|
 | `id` | auto | Identifiant |
-| `type` | — | `text`, `path`, `image`, `group`, `component` |
+| `type` | — | `text`, `path`, `image`, `group`, `scene3d`, `component` |
 | `anchor` (alias `position`) | centre (text/image), sinon = pivot | Position du calque |
 | `pivot` | `{0,0}` | Point local de scale/rotate ; `"center"` = centre des bounds |
 | `start` / `end` | 0 / — | Fenêtre de visibilité (s, relative au parent) ; les keyframes sont relatives à `start` |
@@ -276,6 +277,39 @@ Transformation appliquée : `translate(anchor + (x, y)) · rotate · scale · tr
 ### `group`
 
 `layers` : calques enfants, transformés et animés en bloc. L'opacité du groupe est multipliée sur ses enfants.
+
+### `scene3d` — décor 3D « dessin animé »
+
+Un rectangle (par défaut tout le cadre, centré sur `anchor`) dans lequel le moteur dessine une scène 3D low-poly : perspective, cel-shading en aplats, contours encrés, ombres portées douces, brouillard. Tout reste une fonction pure de `t` (aucune dépendance WebGL, rendu identique d'une machine à l'autre).
+
+| Clé | Défaut | Description |
+|---|---|---|
+| `width`, `height` | cadre | Taille de la vue |
+| `camera` | `{fov 40, target 0,0,0, orbit 0, tilt 15, distance 10}` | Caméra en orbite autour de `target` (orbit = rotation horizontale °, tilt = inclinaison °, −89…89) |
+| `light` | `{direction (−0.5,1,0.6), ambient 0.45, bands 3, shadowColor #7668b0}` | Lumière directionnelle ; `bands` = nombre d'aplats ; l'ombre **multiplie** la couleur par `shadowColor` (garde la saturation) |
+| `outline` | `{color #181226, width 3, crease 50}` ou `false` | Encrage des silhouettes, bords libres et arêtes vives (angle dièdre > `crease`°) |
+| `fog` | — | `{color, near, far}` : fondu vers une couleur avec la profondeur |
+| `objects` | `[]` | Objets 3D (ci-dessous) |
+
+**Keyframes du calque** : `orbit`, `tilt`, `distance` et `targetX`, `targetY`, `targetZ` (la caméra peut suivre l'action ; deux keyframes à 1 ms d'écart = coupe franche).
+
+**Objets** : `id`, `geometry`, `color`, position `x`/`y`/`z`, rotations `rotateX`/`rotateY`/`rotate` (°), `scale`/`scaleX`/`scaleY`/`scaleZ`, `opacity`, `keyframes` (mêmes propriétés + `easing`), `children` (hiérarchie : les enfants héritent des transformations — bras, tête, branches), `shadow` (tache d'ombre au sol qui suit l'objet, même couché), `emissive` (non éclairé : feu, lumière), `ground` (sol dessiné avant tout le reste), `outline` (`false` = pas de contour), `depthBias` (décalage du tri de profondeur, s'ajoute à celui des parents : négatif = passe devant ; pour une fenêtre plaquée sur un mur ou un personnage devant une façade).
+
+**Géométries** : `box {width, height, depth}`, `sphere {radius, detail 0–4}`, `cylinder {radiusTop, radiusBottom, height, segments}`, `cone {radius, height, segments}`, `rock {radius, detail, roughness, seed}`, `terrain {width, depth, segments, height, seed}` (sol vallonné), `prism {points: [x0,y0, x1,y1, …], depth}` (profil extrudé : toits, rochers taillés).
+
+```json
+{ "type": "scene3d", "id": "foret",
+  "camera": { "target": { "x": 0, "y": 1, "z": 0 }, "orbit": -20, "tilt": 12, "distance": 9 },
+  "keyframes": [ { "t": 0, "orbit": -20 }, { "t": 4, "orbit": 25, "easing": "ease-in-out" } ],
+  "fog": { "color": "#ffe2ad", "near": 12, "far": 40 },
+  "objects": [
+    { "id": "sol", "geometry": { "type": "terrain", "width": 40, "depth": 40, "height": 0.6 }, "color": "#79c25f", "ground": true, "outline": false },
+    { "id": "sapin", "shadow": true, "keyframes": [ { "t": 2, "rotateX": 0 }, { "t": 2.4, "rotateX": 84, "easing": "ease-in" } ],
+      "children": [ { "id": "cime", "geometry": { "type": "cone", "radius": 0.9, "height": 2 }, "color": "#2f9a5e", "y": 1.4 } ] }
+  ] }
+```
+
+Limites : tri du peintre par face (pas de z-buffer : de grandes faces qui se croisent peuvent s'ordonner mal → `depthBias`), pas d'ombres projetées exactes (taches douces), pas de textures.
 
 ### `component`
 
@@ -503,8 +537,9 @@ Tous en **1080×1920, 60 fps**, safe-areas TikTok (220 px / 320 px), ≥ 2 compo
 
 ## 9. Tests & qualité
 
-- `npm test` — 29 tests `node:test`, sans dépendance :
+- `npm test` — 36 tests `node:test`, sans dépendance :
   - parser : chemins JSON, suggestions, JSON invalide (ligne/colonne), tracés SVG invalides, palette/alpha ;
+  - 3D (`scene3d`) : maillages fermés bien orientés (volumes), graines déterministes, défauts et erreurs du parser, projection centrée, encrage, cel-shading, faces hors champ, biais de profondeur hérité, ombre qui suit un objet couché ;
   - moteur : bornes et overshoot des easings, pistes éparses, timeline quantifiée, parsing SVG (arcs, relatifs), morphing ;
   - exporter : retiming (pré-roll, gigue, frame perdue) et injection de durée sur un WebM synthétique ;
   - **cahier des charges des 9 exemples** : durées (A ≤ 45 s, B ≥ 60 s), composants, types de calques, familles d'easing, format, assets, zéro avertissement.

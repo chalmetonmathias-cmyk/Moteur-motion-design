@@ -20,7 +20,8 @@ import { isVisible, paintToStyle, rgbaToCss } from './color.ts';
 import { getEasing } from './easing.ts';
 import { samplePaint, sampleNumber, sampleShape } from './keyframe.ts';
 import { shapeToPath2D } from './path.ts';
-import { compileLayer, type RImage, type RPath, type RText, type RuntimeLayer } from './runtime.ts';
+import { compileLayer, type RImage, type RPath, type RScene3D, type RText, type RuntimeLayer } from './runtime.ts';
+import { renderScene3D, type Poly2D } from './mesh.ts';
 import { SceneManager, type ActiveScene } from './scene-manager.ts';
 import { formatValue, layoutText, mulberry32, type TextLayout } from './text-layout.ts';
 import { drawWithTransition, needsBuffer } from './transitions.ts';
@@ -229,6 +230,9 @@ export function drawLayer(ctx: CanvasRenderingContext2D, rl: RuntimeLayer, t: nu
     case 'group':
       for (const child of rl.children) drawLayer(ctx, child, lt, opacity);
       break;
+    case 'scene3d':
+      drawScene3D(ctx, rl, lt);
+      break;
   }
   ctx.restore();
 }
@@ -262,6 +266,7 @@ function layerBounds(ctx: CanvasRenderingContext2D, rl: RuntimeLayer, lt: number
       return getLayout(ctx, rl, lt).bounds;
     case 'path':
     case 'image':
+    case 'scene3d':
       return rl.bounds!;
     case 'group': {
       if (rl.bounds) return rl.bounds;
@@ -441,6 +446,58 @@ function drawPath(ctx: CanvasRenderingContext2D, rl: RPath, lt: number): void {
   ctx.lineCap = m.lineCap;
   ctx.lineJoin = m.lineJoin;
   ctx.stroke(p2d);
+}
+
+/* ─────────────── 3D ─────────────── */
+
+function tracePoly(ctx: CanvasRenderingContext2D, p: Poly2D): void {
+  ctx.beginPath();
+  ctx.moveTo(p.pts[0]!, p.pts[1]!);
+  for (let i = 2; i < p.pts.length; i += 2) ctx.lineTo(p.pts[i]!, p.pts[i + 1]!);
+  ctx.closePath();
+}
+
+function drawScene3D(ctx: CanvasRenderingContext2D, rl: RScene3D, lt: number): void {
+  const m = rl.model;
+  const frame = renderScene3D(m, rl.objects, { orbit: num(rl, 'orbit', lt), tilt: num(rl, 'tilt', lt), distance: num(rl, 'distance', lt), target: { x: num(rl, 'targetX', lt), y: num(rl, 'targetY', lt), z: num(rl, 'targetZ', lt) } }, lt);
+  const baseAlpha = ctx.globalAlpha;
+  ctx.beginPath();
+  ctx.rect(-m.width / 2, -m.height / 2, m.width, m.height);
+  ctx.clip();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const ink = m.outline ? rgbaToCss({ ...m.outline.color, a: 1 }) : '';
+  const paintPoly = (p: Poly2D) => {
+    ctx.globalAlpha = baseAlpha * p.fill.a;
+    const css = rgbaToCss({ ...p.fill, a: 1 });
+    tracePoly(ctx, p);
+    ctx.fillStyle = css;
+    ctx.fill();
+    // Trait de la couleur de la face : masque les fissures d'anticrénelage entre facettes.
+    ctx.strokeStyle = css;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    if (p.ink.length > 0 && m.outline) {
+      ctx.beginPath();
+      for (let i = 0; i < p.ink.length; i += 2) {
+        const a = p.ink[i]! * 2, b = p.ink[i + 1]! * 2;
+        ctx.moveTo(p.pts[a]!, p.pts[a + 1]!);
+        ctx.lineTo(p.pts[b]!, p.pts[b + 1]!);
+      }
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = m.outline.width;
+      ctx.stroke();
+    }
+  };
+  for (const p of frame.ground) paintPoly(p);
+  for (const p of frame.shadows) {
+    ctx.globalAlpha = baseAlpha * p.fill.a;
+    tracePoly(ctx, p);
+    ctx.fillStyle = rgbaToCss({ ...p.fill, a: 1 });
+    ctx.fill();
+  }
+  for (const p of frame.polys) paintPoly(p);
+  ctx.globalAlpha = baseAlpha;
 }
 
 /* ─────────────── image ─────────────── */

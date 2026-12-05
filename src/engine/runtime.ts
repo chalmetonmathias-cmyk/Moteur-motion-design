@@ -5,9 +5,10 @@
  * recalculer : pistes de keyframes compilées, Path2D natifs, longueur des
  * tracés, mises en page de texte, images décodées. Rien ici ne dépend du temps.
  */
-import type { GroupLayer, ImageLayer, Layer, PathLayer, Rect, TextLayer } from '../types/storyboard.ts';
+import type { GroupLayer, ImageLayer, Layer, PathLayer, Rect, Scene3DLayer, TextLayer } from '../types/storyboard.ts';
 import type { AssetStore } from './assets.ts';
 import { compileTracks, type Tracks } from './keyframe.ts';
+import { compileObjects, type RObject3D } from './mesh.ts';
 import { parsePath, shapeBounds, shapeLength } from './path.ts';
 import type { TextLayout } from './text-layout.ts';
 
@@ -49,7 +50,14 @@ export interface RGroup extends RuntimeBase {
   children: RuntimeLayer[];
 }
 
-export type RuntimeLayer = RText | RPath | RImage | RGroup;
+export interface RScene3D extends RuntimeBase {
+  kind: 'scene3d';
+  model: Scene3DLayer;
+  /** Objets compilés (géométries générées une fois, pistes de keyframes). */
+  objects: RObject3D[];
+}
+
+export type RuntimeLayer = RText | RPath | RImage | RGroup | RScene3D;
 
 const union = (a: Rect, b: Rect): Rect => {
   const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
@@ -90,5 +98,14 @@ export function compileLayer(layer: Layer, assets: AssetStore): RuntimeLayer {
 
     case 'group':
       return { kind: 'group', model: layer, tracks, children: layer.layers.map((l) => compileLayer(l, assets)) };
+
+    case 'scene3d':
+      return {
+        kind: 'scene3d',
+        model: layer,
+        tracks,
+        objects: compileObjects(layer.objects),
+        bounds: { x: -layer.width / 2, y: -layer.height / 2, width: layer.width, height: layer.height },
+      };
   }
 }
