@@ -402,6 +402,27 @@ export const camSol = (tx: number, tz: number, orbit: number, distance: number, 
 /** Plan de caméra (valeurs d'une keyframe de calque scene3d). */
 export interface Plan { targetX?: number; targetY?: number; targetZ?: number; orbit?: number; tilt?: number; distance?: number }
 
+/**
+ * Position à l'écran (px) d'un point 3D vu depuis un plan fixe — mêmes formules que le moteur
+ * (`renderScene3D`) : sert à poser une étiquette 2D sur un lieu du décor.
+ */
+export function projette(p: Plan, q: { x: number; y?: number; z: number }, fov = 40): { x: number; y: number } {
+  const D = Math.PI / 180, yaw = (p.orbit ?? 0) * D, pitch = (p.tilt ?? 12) * D, d = p.distance ?? 10;
+  const T = { x: p.targetX ?? 0, y: p.targetY ?? 0, z: p.targetZ ?? 0 };
+  const C = { x: T.x + d * Math.sin(yaw) * Math.cos(pitch), y: T.y + d * Math.sin(pitch), z: T.z + d * Math.cos(yaw) * Math.cos(pitch) };
+  let fx = T.x - C.x, fy = T.y - C.y, fz = T.z - C.z;
+  const fl = Math.hypot(fx, fy, fz) || 1;
+  fx /= fl; fy /= fl; fz /= fl;
+  let rx = -fz, rz = fx;
+  const rl = Math.hypot(rx, rz) || 1;
+  rx /= rl; rz /= rl;
+  const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+  const focal = H / 2 / Math.tan((fov * D) / 2);
+  const dx = q.x - C.x, dy = (q.y ?? 0) - C.y, dz = q.z - C.z;
+  const z = dx * fx + dy * fy + dz * fz;
+  return { x: Math.round(W / 2 + ((dx * rx + dz * rz) * focal) / z), y: Math.round(H / 2 - ((dx * ux + dy * uy + dz * uz) * focal) / z) };
+}
+
 /** Calque scene3d avec les réglages de la charte (lumière, brouillard, contour). */
 export function monde3D(id: string, objets: Object3DInput[], plan: Plan, keyframes: KeyframeInput[] = [], o: { nuit?: boolean; fog?: { color: string; near: number; far: number } | false; fov?: number } = {}): LayerInput {
   return {
