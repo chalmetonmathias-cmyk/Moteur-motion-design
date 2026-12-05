@@ -44,7 +44,7 @@ for (const w of parsed.warnings) console.warn(`⚠ ${w.path} : ${w.message}`);
 const out = join(here, 'sortie', id);
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'storyboard.json'), JSON.stringify(storyboard, null, 2) + '\n');
-writeFileSync(join(out, 'narration.json'), JSON.stringify({ episode: id, duree: total, segments: narration.map((s) => ({ ...s, texte_voix: s.text.replace(/\*/g, '') })) }, null, 2) + '\n');
+writeFileSync(join(out, 'narration.json'), JSON.stringify({ episode: id, duree: total, segments: narration.map((s) => ({ ...s, texte_voix: (s.voix ?? s.text).replace(/\*/g, '') })) }, null, 2) + '\n');
 writeFileSync(join(out, 'cues.json'), JSON.stringify({ duree: total, cues }, null, 2) + '\n');
 writeFileSync(join(out, 'fiche.md'), mod.fiche());
 

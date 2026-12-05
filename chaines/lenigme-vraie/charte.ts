@@ -52,6 +52,8 @@ export interface Segment {
   text: string;
   /** Instants réels des mots (s, relatifs au segment), issus de l'alignement de la voix. */
   times?: number[];
+  /** Texte envoyé à la voix s'il diffère (prononciation d'un nom), même nombre de mots que `text`. */
+  voix?: string;
 }
 
 /** Instant (s, absolu) où un mot de la narration est prononcé — pour synchroniser l'image. */
