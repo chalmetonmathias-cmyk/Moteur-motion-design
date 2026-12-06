@@ -1,27 +1,27 @@
 # 11 — L'Homme au masque de fer
 
 - **Titre (couverture)** : Le prisonnier sans visage
-- **Durée** : 72.113 s (> 60 s : éligible Creator Rewards)
+- **Durée** : 70.069 s (> 60 s : éligible Creator Rewards)
 - **Verdict** : prisonnier masqué → PROUVÉ · masque de fer / jumeau du roi → LÉGENDE · identité → DÉBATTU
 - **Production** : moteur de motion design (storyboard.json) + voix de synthèse (audio/ajouter_voix.py) + musique originale (audio/musique.py)
 
 ## Script (voix)
 
-**[0.0–7.4 s]** Novembre 1703. Un prisonnier meurt à la Bastille. Personne n’a jamais vu son visage.
+**[0.0–6.9 s]** Novembre 1703. Un prisonnier meurt à la Bastille. Personne n’a jamais vu son visage.
 
-**[7.4–17.7 s]** Trente-quatre ans plus tôt, en juillet 1669, le ministre Louvois écrit à son geôlier : s’il parle d’autre chose que de ses besoins, menacez-le de mort.
+**[6.9–16.5 s]** Trente-quatre ans plus tôt, en juillet 1669, le ministre Louvois écrit à son geôlier : s’il parle d’autre chose que de ses besoins, menacez-le de mort.
 
-**[17.7–27.7 s]** Le nom inscrit dans les lettres : Eustache Dauger. Pignerol, Exilles, l’île Sainte-Marguerite, puis la Bastille. Toujours le même geôlier : Saint-Mars.
+**[16.5–26.4 s]** Le nom inscrit dans les lettres : Eustache Dauger. Pignerol, Exilles, l’île Sainte-Marguerite, puis la Bastille. Toujours le même geôlier : Saint-Mars.
 
-**[27.7–35.7 s]** À la Bastille, un officier tient un journal. Il y décrit un prisonnier toujours masqué… d’un masque de velours noir.
+**[26.4–33.0 s]** À la Bastille, un officier tient un journal. Il y décrit un prisonnier toujours masqué… d’un masque de velours noir.
 
-**[35.7–45.0 s]** Le masque de fer ? Il apparaît un demi-siècle plus tard, sous la plume de Voltaire. Puis Alexandre Dumas en fait le frère jumeau de Louis XIV.
+**[33.0–42.4 s]** Le masque de fer ? Il apparaît un demi-siècle plus tard, sous la plume de Voltaire. Puis Alexandre Dumas en fait le frère jumeau de Louis XIV.
 
-**[45.0–52.2 s]** Le 20 novembre 1703, on l’enterre sous un faux nom : Marchioly. Même mort, il reste un secret.
+**[42.4–49.7 s]** Le 20 novembre 1703, on l’enterre sous un faux nom : Marchioly. Même mort, il reste un secret.
 
-**[52.2–61.3 s]** Alors, qui était-il ? Pour la plupart des historiens, un simple valet, Eustache Dauger, qui en savait sans doute trop. Mais quoi ? Personne ne le sait.
+**[49.7–60.1 s]** Alors, qui était-il ? Pour la plupart des historiens, un simple valet, Eustache Dauger, qui en savait sans doute trop. Mais quoi ? Personne ne le sait.
 
-**[61.3–70.7 s]** Le prisonnier masqué : prouvé. Le masque de fer et le jumeau du roi : légende. Son identité : toujours débattue. Et toi, ton hypothèse ?
+**[60.1–68.7 s]** Le prisonnier masqué : prouvé. Le masque de fer et le jumeau du roi : légende. Son identité : toujours débattue. Et toi, ton hypothèse ?
 
 ## Description
 

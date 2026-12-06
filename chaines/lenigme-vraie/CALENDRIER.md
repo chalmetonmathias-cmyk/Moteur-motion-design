@@ -8,7 +8,7 @@ Pour le 12, publier `12_toungouska` (version 2D gardée), pas `12_toungouska_3d`
 | N° | Sujet | Date de sortie | Durée | Fichier | État |
 |---|---|---|---|---|---|
 | 01–10 | Mary Celeste → Yamaguchi (ancien pipeline) | 25/11 → 04/12 | — | — | programmés |
-| 11 | L'Homme au masque de fer | **dim. 06/12/2026, 19 h** | 72 s | `sortie/11_masque-de-fer/11_masque-de-fer.mp4` | à programmer |
+| 11 | L'Homme au masque de fer | **dim. 06/12/2026, 19 h** | 70,1 s | `sortie/11_masque-de-fer/11_masque-de-fer.mp4` | à programmer |
 | 12 | L'explosion de la Toungouska | **lun. 07/12/2026, 19 h** | 64,6 s | `sortie/12_toungouska/12_toungouska.mp4` | à programmer |
 | 13 | Le lac Nyos (3D) | **mar. 08/12/2026, 19 h** | 62,5 s | `sortie/13_lac-nyos/13_lac-nyos.mp4` | à programmer |
 | 14 | La guerre des émeus (3D) | **mer. 09/12/2026, 19 h** | 61 s | `sortie/14_guerre-des-emeus/14_guerre-des-emeus.mp4` | à programmer |
