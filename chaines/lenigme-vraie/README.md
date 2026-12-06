@@ -17,6 +17,7 @@ sortie/11_masque-de-fer/
         │  node scripts/render.mjs …           → video.webm + miniature.jpg  (moteur, mode Auto)
         │  python audio/musique.py …           → musique.wav (musique originale + bruitages)
         │  python audio/ajouter_voix.py … --web → 11_masque-de-fer.mp4 + _web.mp4 (voix, mixage -14 LUFS)
+        │  python couvertures.py 11_masque-de-fer → couverture.jpg (couverture TikTok : grand titre sur une frame propre)
         ▼
 BUSINESS TIKTOK/  VIDEOS FINALISEES/ · version_telephone/ · MINIATURES/ · SCRIPTS/
 ```

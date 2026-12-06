@@ -23,7 +23,8 @@ Pour un envoi depuis Chrome, chaque dossier a aussi une version légère `<id>_w
 
 ## Pour chaque vidéo, dans TikTok Studio
 
-1. Importer le `.mp4` (1080×1920) ; couverture : l'image de `miniature.jpg` du dossier de l'épisode.
+1. Importer le `.mp4` (1080×1920) ; couverture : « Modifier la couverture » → importer `couverture.jpg` du dossier de
+   l'épisode (envoyée à l'utilisateur sous le nom `<épisode>_couverture.jpg`).
 2. Description + hashtags : bloc « Description » de `sortie/<épisode>/fiche.md`.
 3. **Plus d'options → activer « Contenu généré par l'IA »** (obligatoire : voix et images générées).
 4. Visibilité publique, commentaires autorisés.
@@ -34,4 +35,4 @@ Pour un envoi depuis Chrome, chaque dossier a aussi une version légère `<id>_w
 TikTok n'accepte la programmation qu'environ 10 jours à l'avance : programmer les épisodes suivants au fil de l'eau.
 La programmation exige le navigateur connecté du PC de l'utilisateur. Au 06/12, le dossier `BUSINESS TIKTOK` est bien
 dans la liste Remote Control mais le PC ne le propose pas aux sessions cloud (« not_available ») : programmer depuis une
-session Claude sur le PC (les fiches et miniatures sont lisibles sur GitHub, dépôt public, branche `main`).
+session Claude sur le PC (les fiches et couvertures sont lisibles sur GitHub, dépôt public, branche `main`).
