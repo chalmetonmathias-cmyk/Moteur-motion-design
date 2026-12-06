@@ -33,3 +33,4 @@ chaines/*/sortie/*/*.wav
 
 # Voix générées (ElevenLabs / edge-tts) : régénérables ; alignement.json reste versionné
 chaines/*/sortie/*/voix/*.mp3
+__pycache__/
